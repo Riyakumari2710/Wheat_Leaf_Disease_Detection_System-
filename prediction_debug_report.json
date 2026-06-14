@@ -1,0 +1,40 @@
+{
+  "class_indices": {
+    "Brown_rust": 0,
+    "Healthy": 1,
+    "Yellow_rust": 2
+  },
+  "class_names": [
+    "Brown_rust",
+    "Healthy",
+    "Yellow_rust"
+  ],
+  "results_by_class": {
+    "Brown_rust": {
+      "correct": 10,
+      "wrong": 0,
+      "predictions": {
+        "Brown_rust": 10
+      },
+      "errors": []
+    },
+    "Healthy": {
+      "correct": 10,
+      "wrong": 0,
+      "predictions": {
+        "Healthy": 10
+      },
+      "errors": []
+    },
+    "Yellow_rust": {
+      "correct": 9,
+      "wrong": 1,
+      "predictions": {
+        "Yellow_rust": 9,
+        "Brown_rust": 1
+      },
+      "errors": [
+        {
+          "file": "Yellow_rust010.jpg",
+          "predicted": "Brown_rust",
+          "confidence": 

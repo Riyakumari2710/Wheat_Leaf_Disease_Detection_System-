@@ -14,6 +14,18 @@ def train_model(train_dir, val_dir, epochs=25, batch_size=32, results_dir='resul
     
     num_classes = len(train_generator.class_indices)
     
+    # Log class indices for verification (this is important for prediction pipeline!)
+    print("\n" + "="*60)
+    print("CLASS INDICES MAPPING (Important for Prediction Pipeline)")
+    print("="*60)
+    print("ImageDataGenerator.flow_from_directory() sorts folder names alphabetically.")
+    print("These indices will be used during inference to map predictions to class names:\n")
+    
+    for class_name, class_idx in sorted(train_generator.class_indices.items(), key=lambda x: x[1]):
+        print(f"  Index {class_idx} → Class name: {class_name}")
+    
+    print("\n" + "="*60 + "\n")
+    
     model = build_cnn_model(num_classes=num_classes)
     
     model.fit(
@@ -31,8 +43,9 @@ def train_model(train_dir, val_dir, epochs=25, batch_size=32, results_dir='resul
     class_indices = train_generator.class_indices
     class_indices_path = os.path.join(results_dir, 'class_indices.json')
     with open(class_indices_path, 'w') as f:
-        json.dump(class_indices, f)
-    print(f"Class indices saved to {class_indices_path}")
+        json.dump(class_indices, f, indent=2)
+    print(f"✓ Class indices saved to {class_indices_path}")
+    print(f"  This file is REQUIRED for correct predictions during inference!")
     
     return model, class_indices
 

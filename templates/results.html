@@ -130,13 +130,13 @@
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                {% if prediction['gradcam_image'] %}
+                                {% if prediction['heatmap_image'] %}
                                 <div class="analysis-image-container mb-3">
-                                    <img src="{{ url_for('static', filename='results/' + prediction['gradcam_image']) }}" 
-                                         alt="Grad-CAM Analysis" class="img-fluid rounded border" style="max-height: 400px; object-fit: cover; width: 100%;">
+                                    <img src="{{ url_for('static', filename='results/' + prediction['heatmap_image']) }}" 
+                                         alt="Infected Area Heatmap" class="img-fluid rounded border" style="max-height: 400px; object-fit: cover; width: 100%;">
                                     <p class="text-muted small mt-2 text-center">
-                                        <strong>Grad-CAM Heatmap Analysis</strong><br>
-                                        <small>Red/yellow areas indicate disease detection zones</small>
+                                        <strong>Infected Area Heatmap</strong><br>
+                                        <small>Red/yellow areas indicate higher intensity regions</small>
                                     </p>
                                 </div>
                                 {% else %}
@@ -144,7 +144,7 @@
                                     <div>
                                         <i class="fas fa-image text-muted" style="font-size: 3rem; opacity: 0.5;"></i>
                                         <p class="text-muted mt-3">
-                                            <small>Grad-CAM visualization will be generated during analysis</small>
+                                            <small>Heatmap visualization will be generated during analysis</small>
                                         </p>
                                     </div>
                                 </div>

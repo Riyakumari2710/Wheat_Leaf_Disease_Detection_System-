@@ -125,9 +125,16 @@ async function performPrediction() {
         // Show success message
         showSuccess('Disease detection completed successfully!');
 
-        // Redirect to results page after a short delay
+        // Extract prediction ID from response for accurate results tracking
+        const predictionId = data.prediction_id;
+
+        // Redirect to results page with specific prediction ID
+        // This ensures results page always shows THIS prediction, not any cached version
         setTimeout(() => {
-            window.location.href = '/results';
+            const resultsUrl = predictionId 
+                ? `/results?prediction_id=${encodeURIComponent(predictionId)}`
+                : '/results';
+            window.location.href = resultsUrl;
         }, 1500);
 
     } catch (error) {
